@@ -1,0 +1,254 @@
+/* ─── Outer wrapper (no overflow — flip must be unclipped) ─── */
+.cmc-wrap {
+  width: 100%;
+  padding: 42px 0 0px;
+  
+}
+
+/* ─── Heading ─── */
+.cmc-head {
+  text-align: left;
+  margin-bottom: 18px;
+  padding: 0 32px;
+
+  &__label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  &__title {
+    font-size: clamp(26px, 3.2vw, 42px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin: 0 0 10px;
+    line-height: 1.1;
+  }
+
+  &__sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0;
+  }
+}
+
+/* ─── Marquee container ─────────────────────────────────────────────────
+   overflow:clip  →  clips the scrolling track horizontally so cards
+   outside viewport are hidden, BUT does NOT create a new block
+   formatting context — so it does NOT flatten the 3D preserve-3d
+   context of child cards (unlike overflow:hidden).
+   ──────────────────────────────────────────────────────────────────── */
+.cmc-marquee {
+  overflow: clip;
+  margin: 0 32px;
+  /* soft fade on both edges so the marquee doesn't cut off harshly */
+  mask-image: linear-gradient(to right,
+      transparent 0%,
+      #000 3%,
+      #000 97%,
+      transparent 100%);
+  -webkit-mask-image: linear-gradient(to right,
+      transparent 0%,
+      #000 3%,
+      #000 97%,
+      transparent 100%);
+}
+
+/* ─── Scrolling track (3 identical sets → translate -33.33% = 1 set) ─── */
+.cmc-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: cmc-scroll 24s linear infinite;
+  will-change: transform;
+  padding: 20px 0px;
+
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes cmc-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-33.3334%);
+  }
+}
+
+/* ─── Flip Card ─── */
+.cmc-card {
+  flex-shrink: 0;
+  width: 320px;
+  height: 202px;
+  margin-right: 24px;
+  perspective: 1400px;
+  cursor: pointer;
+  isolation: isolate;
+
+  &:hover .cmc-card__inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.cmc-card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  border-radius: 18px;
+}
+
+/* ─── Shared face styles ─── */
+.cmc-card__front,
+.cmc-card__back {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* ─── Front face ─── */
+.cmc-card__front {
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+}
+
+/* ─── Back face ─── */
+.cmc-card__back {
+  transform: rotateY(180deg);
+  background: linear-gradient(145deg, #111 0%, #1c1c1c 100%);
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 22px 26px 18px;
+  gap: 6px;
+
+  &-tag {
+    display: inline-flex;
+    align-self: flex-start;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    padding: 3px 9px;
+    border-radius: 99px;
+    margin-bottom: 2px;
+  }
+
+  &-name {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    margin: 0;
+    letter-spacing: -0.025em;
+    line-height: 1;
+  }
+
+  &-desc {
+    font-size: 10.5px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0;
+    flex: 1;
+  }
+
+  &-price {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 0;
+    line-height: 1;
+  }
+
+  &-btn {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    padding: 7px 16px;
+    border-radius: 99px;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+
+    &:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+  }
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .cmc-wrap {
+    padding: 52px 0 24px;
+  }
+
+  .cmc-head {
+    margin-bottom: 36px;
+    padding: 0 20px;
+  }
+
+  .cmc-marquee {
+    margin: 0 20px;
+  }
+
+  .cmc-card {
+    width: 260px;
+    height: 164px;
+  }
+
+  .cmc-card__back {
+    padding: 18px 20px 16px;
+
+    &-name {
+      font-size: 18px;
+    }
+
+    &-desc {
+      font-size: 9.5px;
+    }
+
+    &-btn {
+      font-size: 10px;
+      padding: 6px 13px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .cmc-wrap {
+    padding: 40px 0 20px;
+  }
+
+  .cmc-marquee {
+    margin: 0 16px;
+  }
+}

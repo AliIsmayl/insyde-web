@@ -1,0 +1,155 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: #F5F4F0;
+  color: #0b0b0b;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+a { text-decoration: none; }
+button { font-family: "Poppins", sans-serif; cursor: pointer; }
+
+::selection { background: #d4af37; color: #fff; }
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-thumb { background: rgba(212,175,55,0.35); border-radius: 99px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ─── Design Tokens ─── */
+:root {
+  --accent:        #d4af37;
+  --accent-dark:   #b8960c;
+  --accent-soft:   rgba(212,175,55,0.12);
+  --accent-glow:   rgba(212,175,55,0.25);
+
+  --bg:            #F5F4F0;
+  --bg-white:      #FFFFFF;
+  --bg-dark:       #0b0b0b;
+  --bg-dark-2:     #1A1A1A;
+  --bg-dark-3:     #242424;
+
+  --text:          #0b0b0b;
+  --text-mid:      #555555;
+  --text-muted:    #999999;
+  --text-on-dark:  #EDEAE4;
+
+  --border:        rgba(0,0,0,0.07);
+  --border-strong: rgba(0,0,0,0.13);
+  --border-dark:   rgba(255,255,255,0.09);
+
+  --r-sm:   8px;
+  --r-md:   16px;
+  --r-lg:   24px;
+  --r-xl:   32px;
+  --r-pill: 999px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 24px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.10);
+
+  --ease-spring: cubic-bezier(0.34,1.56,0.64,1);
+  --ease-out:    cubic-bezier(0.16,1,0.3,1);
+
+  --font:  "Poppins", sans-serif;
+  --nav-h: 64px;
+
+  /* kept for PersonDetail / BusinessDetail scoped vars */
+  --gold:       #d4af37;
+  --gold-faint: rgba(212,175,55,0.12);
+}
+
+/* ─── Custom Cursor ─── */
+@media (min-width: 1024px) {
+  .cursor-dot, .cursor-ring {
+    pointer-events: none;
+    position: fixed;
+    top: 0; left: 0;
+    z-index: 99999;
+    border-radius: 50%;
+    will-change: transform;
+  }
+  .cursor-dot {
+    width: 6px; height: 6px;
+    margin: -3px 0 0 -3px;
+    background: var(--accent);
+    transition: width .2s, height .2s, margin .2s;
+  }
+  .cursor-dot--hover  { width: 10px; height: 10px; margin: -5px 0 0 -5px; }
+  .cursor-dot--click  { width: 4px;  height: 4px;  margin: -2px 0 0 -2px; }
+  .cursor-ring {
+    width: 32px; height: 32px;
+    margin: -16px 0 0 -16px;
+    border: 1.5px solid var(--accent);
+    background: transparent;
+    transition: width .25s, height .25s, margin .25s, border-color .25s, background .25s;
+  }
+  .cursor-ring--hover {
+    width: 44px; height: 44px;
+    margin: -22px 0 0 -22px;
+    background: var(--accent-soft);
+  }
+}
+@media (max-width: 1023px) {
+  .cursor-dot, .cursor-ring { display: none !important; }
+}
+
+/* ─── Loader ─── */
+.loading {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font);
+  background: var(--bg);
+}
+.loading__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.loading__wordmark { display: flex; align-items: baseline; }
+.loading__char {
+  font-size: clamp(42px, 8vw, 64px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  display: inline-block;
+  opacity: 0;
+  color: var(--text);
+  animation: char-in .45s cubic-bezier(0.34,1.4,0.64,1) forwards;
+}
+@keyframes char-in {
+  from { opacity:0; transform:translateY(16px); filter:blur(3px); }
+  to   { opacity:1; transform:translateY(0);    filter:blur(0);   }
+}
+.loading__bar-wrap {
+  width: 120px; height: 2px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: rgba(212,175,55,0.12);
+  animation: fadein .3s .4s ease both;
+}
+.loading__bar {
+  height: 100%; width: 45%;
+  border-radius: 99px;
+  background: linear-gradient(90deg,transparent 0%,var(--accent-dark) 30%,var(--accent) 50%,var(--accent-dark) 70%,transparent 100%);
+  animation: bar-slide 1.4s ease-in-out infinite;
+}
+@keyframes bar-slide { 0%{transform:translateX(-150%)} 100%{transform:translateX(380%)} }
+@keyframes fadein { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
+
+/* ─── Spin ─── */
+.spin { animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }

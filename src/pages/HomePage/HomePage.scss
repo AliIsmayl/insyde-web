@@ -1,0 +1,90 @@
+.homepage {
+  width: 100%;
+  min-height: 100vh;
+  background: #0b0b0b;
+}
+
+/* ── Dark top zone (navbar + hero) ── */
+.homepage__top {
+  position: relative;
+  width: 100%;
+}
+
+/* ─────────────────────────────────────────
+   Floating container
+   – 40 px dark visible on left & right
+   – rounded on all 4 corners
+   – overlaps hero bottom by 48 px
+   ───────────────────────────────────────── */
+.homepage__container {
+  position: relative;
+  z-index: 10;
+  background: #F5F4F0;
+  border-radius: 28px;
+  margin: -48px 40px 0;
+ 
+  padding-bottom: 20px;
+  overflow: hidden;
+}
+
+.homepage__section--marquee {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* ── Section wrapper ── */
+.homepage__section {
+  width: 100%;
+  padding-top: 24px;
+}
+
+/* ── Section heading ── */
+.homepage__section-head {
+  width: calc(100% - 80px);
+  max-width: 1360px;
+  margin: 0 auto 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.homepage__section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.homepage__section-title {
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1280px) {
+  .homepage__container { margin: -48px 32px 0; border-radius: 24px; }
+}
+
+@media (max-width: 1024px) {
+  .homepage__container { margin: -40px 24px 0; border-radius: 20px; }
+  .homepage__section-head { width: calc(100% - 56px); }
+}
+
+@media (max-width: 768px) {
+  .homepage__container { margin: -28px 14px 0; border-radius: 16px; }
+  .homepage__section { padding-top: 52px; }
+  .homepage__section-head { width: calc(100% - 40px); margin-bottom: 24px; }
+  .homepage__container { padding-bottom: 56px; }
+}
+
+@media (max-width: 480px) {
+  .homepage__container { margin: -20px 8px 0; border-radius: 12px; }
+  .homepage__section { padding-top: 40px; }
+  .homepage__section-head { width: calc(100% - 28px); margin-bottom: 18px; }
+  .homepage__container { padding-bottom: 44px; }
+}
