@@ -15,7 +15,7 @@
 .contact-section__card {
   width: 100%;
   border: 1px solid var(--border);
-  border-radius: 2px;
+  border-radius: 12px;
   padding: 36px 40px 40px;
   background: var(--bg-white);
   display: flex;
@@ -79,7 +79,7 @@
 .contact-section__input {
   padding: 10px 14px;
   border: 1px solid var(--border);
-  border-radius: 2px;
+  border-radius: 8px;
   font-family: "Poppins", sans-serif;
   font-size: 13px;
   font-weight: 400;
@@ -131,7 +131,7 @@
   background: var(--accent);
   color: #fff;
   border: none;
-  border-radius: var(--r-pill);
+  border-radius: 10px;
   font-family: "Poppins", sans-serif;
   font-size: 12px;
   font-weight: 700;
@@ -166,7 +166,7 @@
 
 .contact-modal__box {
   border: 1px solid var(--border);
-  border-radius: 2px;
+  border-radius: 12px;
   padding: 40px 48px;
   background: var(--bg-white);
   display: flex;

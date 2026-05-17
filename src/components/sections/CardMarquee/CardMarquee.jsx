@@ -1,10 +1,11 @@
-import { useRef, useEffect } from "react";
-import { FiArrowRight } from "react-icons/fi";
+import { useRef, useEffect, useState, useCallback } from "react";
 import cardDesign from "../../../assets/images/insyde-card-design.png";
 import "./CardMarquee.scss";
 
 const WA = (text) =>
   `https://wa.me/994519238018?text=${encodeURIComponent(text)}`;
+
+const WA_URL = WA("Salam! Insyde kartı əldə etmək istəyirəm.✨");
 
 const CARDS = [
   {
@@ -14,7 +15,7 @@ const CARDS = [
     tag: "Standart",
     desc: "Rəqəmsal təqdimat kartı. İnsyde ilə rəqəmsal profilinizi bir toxunuşla sürətli və gözoxşayan təqdimat üçün.",
     price: "21.90 ₼",
-    waUrl: WA("Salam! Insyde Standart kart sifariş etmək istəyirəm.✨"),
+    waUrl: WA_URL,
   },
   {
     id: 2,
@@ -23,7 +24,7 @@ const CARDS = [
     tag: "Pro",
     desc: "Rəqəmsal təqdimat kartı. İnsyde ilə rəqəmsal profilinizi bir toxunuşla sürətli və gözoxşayan təqdimat üçün.",
     price: "36.90 ₼",
-    waUrl: WA("Salam! Insyde Pro kart sifariş etmək istəyirəm.✨"),
+    waUrl: WA_URL,
   },
   {
     id: 3,
@@ -32,7 +33,7 @@ const CARDS = [
     tag: "Biznes",
     desc: "Rəqəmsal təqdimat kartı. İnsyde ilə rəqəmsal profilinizi bir toxunuşla sürətli və gözoxşayan təqdimat üçün.",
     price: null,
-    waUrl: WA("Salam! Insyde Biznes təqdimat kartı haqqında ətraflı məlumat almaq istəyirəm.✨"),
+    waUrl: WA_URL,
   },
   {
     id: 4,
@@ -41,16 +42,19 @@ const CARDS = [
     tag: "Elit",
     desc: "Rəqəmsal təqdimat kartı. İnsyde ilə rəqəmsal profilinizi bir toxunuşla sürətli və gözoxşayan təqdimat üçün.",
     price: null,
-    waUrl: WA("Salam! Insyde Elit kart haqqında ətraflı məlumat almaq istəyirəm.✨"),
+    waUrl: WA_URL,
   },
 ];
 
 const SETS = 3;
-const ANIM_DURATION = 24; // seconds — must match CSS
+const ANIM_DURATION = 24;
 
-function FlipCard({ card }) {
+function FlipCard({ card, cardKey, flipped }) {
   return (
-    <div className="cmc-card">
+    <div
+      className={`cmc-card${flipped ? " cmc-card--flipped" : ""}`}
+      data-card-key={cardKey}
+    >
       <div className="cmc-card__inner">
         <div className="cmc-card__front">
           <img src={card.image} alt={`${card.name} ${card.tag}`} draggable="false" />
@@ -65,7 +69,7 @@ function FlipCard({ card }) {
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
           >
-            Əldə et <FiArrowRight size={12} />
+            Əldə et
           </a>
         </div>
       </div>
@@ -74,67 +78,104 @@ function FlipCard({ card }) {
 }
 
 function CardMarquee() {
-  const trackRef   = useRef(null);
-  const startX     = useRef(0);
-  const frozenX    = useRef(0);
-  const dragging   = useRef(false);
-  const marqueeRef = useRef(null);
+  const [flippedKey, setFlippedKey] = useState(null);
+  const flippedKeyRef  = useRef(null);
+  const trackRef       = useRef(null);
+  const startXRef      = useRef(0);
+  const frozenXRef     = useRef(0);
+  const dragMovedRef   = useRef(false);
+  const touchActiveRef = useRef(false);
+  const marqueeRef     = useRef(null);
 
-  // Register non-passive touchmove so we can preventDefault on horizontal swipe
+  useEffect(() => {
+    flippedKeyRef.current = flippedKey;
+  }, [flippedKey]);
+
+  const freeze = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const matrix = new DOMMatrix(getComputedStyle(track).transform);
+    frozenXRef.current = matrix.m41;
+    track.style.animation = "none";
+    track.style.transform = `translateX(${frozenXRef.current}px)`;
+  }, []);
+
+  const resume = useCallback((extraDelta = 0) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const totalX  = frozenXRef.current + extraDelta;
+    const oneSet  = track.scrollWidth / SETS;
+    const progress = ((-totalX % oneSet) + oneSet) % oneSet / oneSet;
+    const delay    = -(progress * ANIM_DURATION);
+    track.style.transform = "";
+    track.style.animation = `cmc-scroll ${ANIM_DURATION}s ${delay}s linear infinite`;
+  }, []);
+
+  /* Non-passive touchmove: prevent page scroll during horizontal drag */
   useEffect(() => {
     const el = marqueeRef.current;
     if (!el) return;
     const handler = (e) => {
-      if (!dragging.current) return;
-      const delta = e.touches[0].clientX - startX.current;
+      if (!touchActiveRef.current) return;
+      const delta = e.touches[0].clientX - startXRef.current;
       if (Math.abs(delta) > 6) e.preventDefault();
     };
     el.addEventListener("touchmove", handler, { passive: false });
     return () => el.removeEventListener("touchmove", handler);
   }, []);
 
-  const freeze = () => {
-    const track = trackRef.current;
-    if (!track) return;
-    const matrix = new DOMMatrix(getComputedStyle(track).transform);
-    frozenX.current = matrix.m41;
-    track.style.animation = "none";
-    track.style.transform = `translateX(${frozenX.current}px)`;
-  };
+  const onTouchStart = useCallback((e) => {
+    startXRef.current    = e.touches[0].clientX;
+    dragMovedRef.current = false;
+    touchActiveRef.current = true;
+    if (!flippedKeyRef.current) freeze();
+  }, [freeze]);
 
-  const resume = (extraDelta = 0) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const totalX    = frozenX.current + extraDelta;
-    const oneSet    = track.scrollWidth / SETS;
-    // normalise into one-cycle range [0, oneSet)
-    let progress = ((-totalX % oneSet) + oneSet) % oneSet / oneSet;
-    const delay = -(progress * ANIM_DURATION);
-    track.style.transform  = "";
-    track.style.animation  = `cmc-scroll ${ANIM_DURATION}s ${delay}s linear infinite`;
-  };
+  const onTouchMove = useCallback((e) => {
+    if (flippedKeyRef.current) return;
+    const delta = e.touches[0].clientX - startXRef.current;
+    if (Math.abs(delta) > 6) {
+      dragMovedRef.current = true;
+      const track = trackRef.current;
+      if (track) track.style.transform = `translateX(${frozenXRef.current + delta}px)`;
+    }
+  }, []);
 
-  /* ── Touch handlers ── */
-  const onTouchStart = (e) => {
-    freeze();
-    startX.current  = e.touches[0].clientX;
-    dragging.current = true;
-  };
+  const onTouchEnd = useCallback((e) => {
+    touchActiveRef.current = false;
+    const touch  = e.changedTouches[0];
+    const deltaX = touch.clientX - startXRef.current;
 
-  const onTouchMove = (e) => {
-    if (!dragging.current) return;
-    const track = trackRef.current;
-    if (!track) return;
-    const delta = e.touches[0].clientX - startX.current;
-    track.style.transform = `translateX(${frozenX.current + delta}px)`;
-  };
+    if (!dragMovedRef.current || Math.abs(deltaX) <= 6) {
+      /* ── Tap ── */
+      const el      = document.elementFromPoint(touch.clientX, touch.clientY);
+      const cardEl  = el?.closest("[data-card-key]");
+      const tapped  = cardEl?.dataset.cardKey ?? null;
 
-  const onTouchEnd = (e) => {
-    if (!dragging.current) return;
-    dragging.current = false;
-    const delta = e.changedTouches[0].clientX - startX.current;
-    resume(delta);
-  };
+      if (tapped) {
+        if (flippedKeyRef.current === tapped) {
+          /* Same card tapped again → unflip + resume */
+          setFlippedKey(null);
+          flippedKeyRef.current = null;
+          resume(0);
+        } else {
+          /* New card tapped → flip it (animation already frozen) */
+          setFlippedKey(tapped);
+          flippedKeyRef.current = tapped;
+        }
+      } else {
+        /* Tap outside any card */
+        setFlippedKey(null);
+        flippedKeyRef.current = null;
+        resume(0);
+      }
+    } else {
+      /* ── Drag ── */
+      if (!flippedKeyRef.current) resume(deltaX);
+    }
+  }, [resume]);
+
+  /* Desktop hover: pause/resume via CSS animation-play-state (handled in SCSS) */
 
   return (
     <div className="cmc-wrap">
@@ -152,7 +193,17 @@ function CardMarquee() {
           onTouchEnd={onTouchEnd}
         >
           {Array.from({ length: SETS }).flatMap((_, si) =>
-            CARDS.map((c) => <FlipCard key={`${si}-${c.id}`} card={c} />)
+            CARDS.map((c) => {
+              const cardKey = `${si}-${c.id}`;
+              return (
+                <FlipCard
+                  key={cardKey}
+                  card={c}
+                  cardKey={cardKey}
+                  flipped={flippedKey === cardKey}
+                />
+              );
+            })
           )}
         </div>
       </div>

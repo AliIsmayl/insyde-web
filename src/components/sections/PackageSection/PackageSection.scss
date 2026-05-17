@@ -22,7 +22,7 @@
   display: flex;
   align-items: stretch;
   width: 100%;
-  border-radius: 2px;
+  border-radius: 10px;
   border: 1px solid var(--border);
   overflow: hidden;
   background: var(--bg);
@@ -35,7 +35,7 @@
   bottom: 5px;
   left: 5px;
   width: calc(50% - 5px);
-  border-radius: 2px;
+  border-radius: 8px;
   background: var(--gold-faint);
   border: 1px solid rgba(212, 175, 55, 0.35);
   transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1);
@@ -60,7 +60,7 @@
   letter-spacing: 0.05em;
   cursor: pointer;
   color: var(--text-muted);
-  border-radius: 2px;
+  border-radius: 8px;
   transition: color 0.25s ease;
   white-space: nowrap;
   overflow: hidden;
@@ -112,7 +112,7 @@
 /* ── Card ── */
 .pkg-box {
   border: 1px solid var(--border);
-  border-radius: 2px;
+  border-radius: 12px;
   padding: 28px 24px;
   background: var(--bg-white);
   display: flex;
@@ -137,7 +137,7 @@
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
-  border-radius: 2px;
+  border-radius: 8px;
   font-family: "Poppins", sans-serif;
   background: var(--gold);
   color: #0b0b0b;
@@ -185,7 +185,7 @@
   display: inline-flex;
   align-items: center;
   padding: 3px 9px;
-  border-radius: 2px;
+  border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--bg);
   font-size: 10px;
@@ -234,7 +234,7 @@
 .pkg-price-dot {
   width: 4px;
   height: 4px;
-  border-radius: 2px;
+  border-radius: 8px;
   background: rgba(212, 175, 55, 0.4);
   flex-shrink: 0;
 }
@@ -276,7 +276,7 @@
   align-items: center;
   gap: 8px;
   border: 1px solid var(--border);
-  border-radius: 2px;
+  border-radius: 8px;
   padding: 6px;
   background: var(--bg);
   transition: background 0.35s ease, border-color 0.35s ease;
@@ -286,7 +286,7 @@
   width: 34px;
   height: 34px;
   border: 1px solid var(--border);
-  border-radius: 2px;
+  border-radius: 8px;
   font-size: 18px;
   font-weight: 700;
   line-height: 1;
@@ -307,7 +307,7 @@
   width: 72px;
   height: 34px;
   border: 1px solid var(--border);
-  border-radius: 2px;
+  border-radius: 8px;
   text-align: center;
   font-size: 15px;
   font-weight: 700;
@@ -334,7 +334,7 @@
 .pkg-cta {
   width: 100%;
   padding: 12px 20px;
-  border-radius: 2px;
+  border-radius: 10px;
   font-size: 13px;
   font-weight: 600;
   border: 1px solid;
@@ -379,7 +379,7 @@
   flex-shrink: 0;
   width: 42px;
   height: 42px;
-  border-radius: 2px;
+  border-radius: 8px;
   border: 1px solid var(--border);
   font-family: "Poppins", sans-serif;
   font-size: 13px;

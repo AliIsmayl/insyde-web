@@ -6,7 +6,7 @@ const WA = (text) =>
 const WA_INFO     = WA("Salam! Insyde haqqında ətraflı məlumat almaq istəyirəm.✨");
 const WA_STANDART = WA("Salam! Insyde Standart kart sifariş etmək istəyirəm.✨");
 const WA_PRO      = WA("Salam! Insyde Pro kart sifariş etmək istəyirəm.✨");
-const WA_BIZNES   = WA("Salam! Insyde Biznes təqdimat kartı haqqında ətraflı məlumat almaq istəyirəm.✨");
+const WA_BIZNES   = WA("Salam! Insyde Biznes kart sifariş etmək istəyirəm.✨");
 
 const features = [
   "NFC texnologiyası",

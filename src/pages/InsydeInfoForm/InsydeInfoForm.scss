@@ -6,12 +6,27 @@
   min-height: 100vh;
   background: var(--bg);
   font-family: "Poppins", sans-serif;
+
+  @media (max-width: 900px) {
+    height: 100vh;
+    overflow: hidden;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+  }
 }
 
 /* ── Split layout ── */
 .iif-layout {
   display: flex;
   min-height: 100vh;
+
+  @media (max-width: 900px) {
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
 }
 
 /* ── Left column ── */
@@ -23,14 +38,22 @@
   @media (max-width: 1200px) { padding: 48px 48px 80px 56px; }
   @media (max-width: 1024px) { flex: 0 0 58%; padding: 40px 40px 80px; }
   @media (max-width: 900px) {
-    flex: none;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
     width: 100%;
-    padding: 32px 20px 60px;
-    order: 2;
+    padding: 32px 24px 40px;
+    order: 1;
   }
+  @media (max-width: 480px) { padding: 24px 16px 32px; }
+  @media (max-width: 360px) { padding: 20px 14px 28px; }
 }
 
-.iif-left__inner { max-width: 560px; }
+.iif-left__inner {
+  max-width: 560px;
+
+  @media (max-width: 900px) { max-width: 100%; }
+}
 
 /* ── Right column (sticky) ── */
 .iif-right {
@@ -50,24 +73,37 @@
   .iif-preview-hint { color: rgba(255, 255, 255, 0.35); }
 
   @media (max-width: 900px) {
-    flex: none;
+    flex: 0 0 25vh;
+    height: 25vh;
     width: 100%;
     position: static;
-    height: auto;
+    top: unset;
     border-left: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    padding: 40px 20px;
-    order: 1;
+    border-bottom: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 16px;
+    order: 2;
+    z-index: unset;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
   }
+  @media (max-width: 480px) { padding: 8px 12px; }
 }
 
 .iif-right__inner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
   width: 100%;
   max-width: 420px;
+
+  @media (max-width: 900px) {
+    width: min(calc((25vh - 20px) / 0.631), calc(100% ));
+    max-width: 100%;
+    gap: 0;
+    overflow: hidden;
+  }
 }
 
 .iif-preview-label {
@@ -76,6 +112,8 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-muted);
+
+  @media (max-width: 900px) { display: none; }
 }
 
 .iif-preview-hint {
@@ -83,6 +121,8 @@
   color: var(--text-muted);
   text-align: center;
   line-height: 1.5;
+
+  @media (max-width: 900px) { display: none; }
 }
 
 /* =========================================================
@@ -107,29 +147,29 @@
 .iif-card {
   position: absolute;
   inset: 0;
-  border-radius: 14px;
+  border-radius: 12px;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   overflow: hidden;
 
   &--back { transform: rotateY(180deg); }
 
-  /* Dark card */
   &--dark {
     background: linear-gradient(145deg, #161616 0%, #0b0b0b 50%, #080808 100%);
   }
 
-  /* Pearl/light card */
   &--light {
     background: linear-gradient(145deg, #fffef9 0%, #f8f4ec 45%, #f0ebe0 100%);
   }
 }
 
-/* Card inner */
+/* Card inner — flex column so top & body never overlap */
 .iif-card__inner {
   position: absolute;
   inset: 0;
   padding: 5.5% 6.5%;
+  display: flex;
+  flex-direction: column;
 }
 
 /* ─── FRONT ─── */
@@ -138,6 +178,9 @@
   justify-content: space-between;
   align-items: flex-start;
   gap: 8px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
 }
 
 .iif-card__slogan,
@@ -152,7 +195,6 @@
 
 .iif-card__domain { text-align: right; flex-shrink: 0; }
 
-/* Uploaded logo in top-right of front card */
 .iif-card__top-logo {
   max-height: 32px;
   max-width: 90px;
@@ -160,15 +202,14 @@
   flex-shrink: 0;
 }
 
+/* Wordmark sits in the flex remainder, pushed to the bottom */
 .iif-card__body {
-  position: absolute;
-  bottom: 2%;
-  left: 0;
-  right: 0;
+  flex: 1;
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  overflow: visible;
+  overflow: hidden;
+  padding-bottom: 1%;
 }
 
 .iif-card__wordmark {
@@ -179,18 +220,11 @@
   font-family: "Poppins", sans-serif;
   white-space: nowrap;
   transition: color 0.25s ease;
+  display: block;
 }
-
-.iif-card__logo-img {
-  max-width: 55%;
-  max-height: 40%;
-  object-fit: contain;
-}
-
 
 /* ─── BACK ─── */
 
-/* Brand mark — top left */
 .iif-card__back-brand {
   position: absolute;
   top: 5.5%;
@@ -207,7 +241,6 @@
   transition: color 0.25s ease;
 }
 
-/* QR code — top right */
 .iif-card__back-qr {
   position: absolute;
   top: 5%;
@@ -217,7 +250,6 @@
   opacity: 0.9;
 }
 
-/* Person info — bottom left */
 .iif-card__back-person {
   position: absolute;
   bottom: 6%;
@@ -243,7 +275,6 @@
   transition: color 0.25s ease;
 }
 
-/* Faint watermark — bottom right, barely visible */
 .iif-card__back-watermark {
   position: absolute;
   bottom: -8%;
@@ -265,44 +296,36 @@
 
 /* Header */
 .iif-header {
-  margin-bottom: 40px;
-}
-
-.iif-header__eyebrow {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 10px;
+  margin-bottom: 36px;
 }
 
 .iif-header__title {
-  font-size: clamp(24px, 3vw, 34px);
+  font-size: clamp(22px, 3vw, 34px);
   font-weight: 700;
   line-height: 1.15;
   color: var(--text);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   letter-spacing: -0.02em;
 }
 
 .iif-header__desc {
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.7;
   color: var(--text-muted);
   max-width: 480px;
+
+  @media (max-width: 480px) { font-size: 14px; }
 }
 
 /* Side switch */
-.iif-switch { margin-bottom: 32px; }
+.iif-switch { margin-bottom: 28px; }
 
 .iif-switch__track {
   position: relative;
   display: flex;
   align-items: stretch;
   border: 1.5px solid rgba(0, 0, 0, 0.14);
-  border-radius: 2px;
+  border-radius: 10px;
   overflow: hidden;
   background: var(--bg);
 }
@@ -311,7 +334,7 @@
   position: absolute;
   inset: 4px;
   width: calc(50% - 4px);
-  border-radius: 2px;
+  border-radius: 8px;
   background: var(--gold-faint);
   border: 1px solid rgba(212, 175, 55, 0.3);
   transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
@@ -324,13 +347,13 @@
   position: relative;
   z-index: 1;
   flex: 1;
-  padding: 12px 20px;
+  padding: 11px 16px;
   border: none;
   background: transparent;
   font-family: "Poppins", sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   cursor: pointer;
   color: var(--text-muted);
   transition: color 0.25s ease;
@@ -342,21 +365,21 @@
 .iif-fields {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 20px;
 }
 
 .iif-field {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
 }
 
 .iif-label {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: #555;
+  color: #666;
 }
 
 .iif-required { color: var(--accent); margin-left: 2px; }
@@ -365,15 +388,15 @@
   text-transform: none;
   letter-spacing: 0;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 12px;
 }
 
-/* Inputs — clear border, no shadow */
+/* Inputs */
 .iif-input {
   width: 100%;
   padding: 11px 13px;
   border: 1.5px solid rgba(0, 0, 0, 0.18);
-  border-radius: 2px;
+  border-radius: 8px;
   background: #fff;
   font-family: "Poppins", sans-serif;
   font-size: 16px;
@@ -397,7 +420,7 @@
 .iif-readonly {
   padding: 11px 13px;
   border: 1.5px solid rgba(0, 0, 0, 0.12);
-  border-radius: 2px;
+  border-radius: 8px;
   background: rgba(0, 0, 0, 0.03);
   font-size: 16px;
   color: var(--text-muted);
@@ -406,7 +429,7 @@
 }
 
 .iif-err-msg {
-  font-size: 14px;
+  font-size: 13px;
   color: #d94f4f;
   font-family: "Poppins", sans-serif;
 
@@ -420,7 +443,9 @@
 /* Card color selector */
 .iif-color-row {
   display: flex;
-  gap: 12px;
+  gap: 10px;
+
+  @media (max-width: 480px) { flex-direction: column; }
 }
 
 .iif-color-opt {
@@ -430,10 +455,10 @@
   gap: 10px;
   padding: 11px 14px;
   border: 1.5px solid rgba(0, 0, 0, 0.15);
-  border-radius: 2px;
+  border-radius: 8px;
   background: #fff;
   font-family: "Poppins", sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   color: #666;
   cursor: pointer;
@@ -444,9 +469,9 @@
 }
 
 .iif-color-swatch {
-  width: 28px;
-  height: 18px;
-  border-radius: 3px;
+  width: 26px;
+  height: 16px;
+  border-radius: 4px;
   flex-shrink: 0;
 
   &--dark {
@@ -477,18 +502,18 @@
 .iif-tcolor-dot {
   width: 28px;
   height: 28px;
-  border-radius: 50%;
+  border-radius: 8px;
   border: 2px solid transparent;
   cursor: pointer;
   transition: transform 0.18s ease, border-color 0.18s ease;
   outline: none;
   padding: 0;
 
-  &:hover { transform: scale(1.15); }
+  &:hover { transform: scale(1.12); }
 
   &--active {
     border-color: var(--text);
-    transform: scale(1.12);
+    transform: scale(1.1);
     box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.06);
   }
 }
@@ -499,7 +524,7 @@
   align-items: center;
   gap: 0;
   border: 1.5px solid rgba(0, 0, 0, 0.18);
-  border-radius: 2px;
+  border-radius: 8px;
   background: #fff;
   overflow: hidden;
   width: fit-content;
@@ -526,7 +551,7 @@
     width: 28px;
     height: 28px;
     margin: 4px;
-    border-radius: 2px;
+    border-radius: 6px;
     flex-shrink: 0;
     border: 1px solid rgba(0, 0, 0, 0.1);
   }
@@ -536,17 +561,17 @@
 .iif-toggle {
   display: flex;
   border: 1.5px solid rgba(0, 0, 0, 0.15);
-  border-radius: 2px;
+  border-radius: 8px;
   overflow: hidden;
 }
 
 .iif-toggle__btn {
   flex: 1;
-  padding: 11px 16px;
+  padding: 10px 16px;
   border: none;
   background: transparent;
   font-family: "Poppins", sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   color: #888;
@@ -563,10 +588,10 @@
   gap: 10px;
   padding: 11px 14px;
   border: 1.5px dashed rgba(0, 0, 0, 0.18);
-  border-radius: 2px;
+  border-radius: 8px;
   background: transparent;
   font-family: "Poppins", sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   color: #888;
   cursor: pointer;
@@ -593,7 +618,7 @@
   gap: 12px;
   padding: 10px 13px;
   border: 1.5px solid rgba(0, 0, 0, 0.15);
-  border-radius: 2px;
+  border-radius: 8px;
   background: #fff;
 }
 
@@ -606,7 +631,7 @@
 
 .iif-logo-preview__name {
   flex: 1;
-  font-size: 14px;
+  font-size: 13px;
   color: #888;
   white-space: nowrap;
   overflow: hidden;
@@ -621,7 +646,7 @@
   width: 28px;
   height: 28px;
   border: none;
-  border-radius: 2px;
+  border-radius: 6px;
   background: transparent;
   color: #aaa;
   cursor: pointer;
@@ -640,14 +665,14 @@
   width: 100%;
   padding: 12px 20px;
   border: 1.5px solid rgba(0, 0, 0, 0.15);
-  border-radius: 2px;
+  border-radius: 8px;
   background: transparent;
   font-family: "Poppins", sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   color: #888;
   cursor: pointer;
-  margin-top: 8px;
+  margin-top: 6px;
   transition: all 0.22s ease;
 
   &:hover { background: var(--gold-faint); border-color: var(--gold); color: var(--gold); }
@@ -657,18 +682,18 @@
 .iif-divider {
   height: 1px;
   background: rgba(0, 0, 0, 0.1);
-  margin: 32px 0 28px;
+  margin: 28px 0 24px;
 }
 
 /* Contact section */
 .iif-contact-section {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .iif-contact-section__label {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -699,17 +724,16 @@
   gap: 8px;
   width: 100%;
   padding: 14px 24px;
-  margin-top: 28px;
+  margin-top: 24px;
   border: none;
-  border-radius: 2px;
+  border-radius: 10px;
   background: #0b0b0b;
   font-family: "Poppins", sans-serif;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: #fff;
   cursor: pointer;
-  box-shadow: none;
   transition: background 0.22s ease, transform 0.15s ease;
 
   &:hover:not(:disabled) { background: var(--gold); color: #0b0b0b; }
@@ -741,7 +765,7 @@
 .iif-success__icon {
   width: 60px;
   height: 60px;
-  border-radius: 50%;
+  border-radius: 12px;
   border: 2px solid var(--gold);
   display: flex;
   align-items: center;
@@ -768,7 +792,7 @@
   margin-top: 8px;
   padding: 12px 28px;
   border: 1.5px solid rgba(0, 0, 0, 0.15);
-  border-radius: 2px;
+  border-radius: 10px;
   font-family: "Poppins", sans-serif;
   font-size: 13px;
   font-weight: 600;
@@ -777,14 +801,4 @@
   text-decoration: none;
 
   &:hover { background: var(--gold); color: #0b0b0b; border-color: var(--gold); }
-}
-
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
-
-@media (max-width: 480px) {
-  .iif-color-row { flex-direction: column; }
-  .iif-header__title { font-size: 22px; }
-  .iif-tcolor-dot { width: 26px; height: 26px; }
 }

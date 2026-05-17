@@ -5,7 +5,7 @@ import { FiMail } from "react-icons/fi";
 import "./Footer.scss";
 
 const WA_URL = `https://wa.me/994519238018?text=${encodeURIComponent(
-  "Salam! Insyde təqdimat kartı sifariş etmək və ya ətraflı məlumat almaq istəyirəm.✨"
+  "Salam! Insyde haqqında məlumat almaq istəyirəm.✨"
 )}`;
 
 const XIDMETLER = [

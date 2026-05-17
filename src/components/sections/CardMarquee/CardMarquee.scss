@@ -103,7 +103,12 @@
   height: 100%;
   transform-style: preserve-3d;
   transition: transform 1s cubic-bezier(0.45, 0.05, 0.55, 0.95);
-  border-radius: 18px;
+  border-radius: 12px;
+}
+
+/* Mobile tap-to-flip */
+.cmc-card--flipped .cmc-card__inner {
+  transform: rotateY(180deg);
 }
 
 /* ─── Shared face styles ─── */
@@ -111,7 +116,7 @@
 .cmc-card__back {
   position: absolute;
   inset: 0;
-  border-radius: 18px;
+  border-radius: 12px;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
@@ -152,7 +157,7 @@
     background: rgba(212, 175, 55, 0.1);
     border: 1px solid rgba(212, 175, 55, 0.22);
     padding: 3px 9px;
-    border-radius: 99px;
+    border-radius: 8px;
     margin-bottom: 2px;
   }
 
@@ -193,7 +198,7 @@
     font-weight: 500;
     letter-spacing: 0.02em;
     padding: 7px 16px;
-    border-radius: 99px;
+    border-radius: 10px;
     text-decoration: none;
     transition: background 0.2s ease, transform 0.2s ease;
     white-space: nowrap;

@@ -340,7 +340,6 @@ export default function InsydeInfoForm() {
           <div className="iif-left__inner">
 
             <div className="iif-header">
-              <span className="iif-header__eyebrow">Şəxsi Insyde</span>
               <h1 className="iif-header__title">Kartınızı fərdiləşdirin</h1>
               <p className="iif-header__desc">
                 Kartın üzərində görünməsini istədiyiniz məlumatları və vizual üslubunuza uyğun gələn kart rəngini seçərək unikal dizaynınızı tamamlayın. Sifarişiniz qısa zamanda emal ediləcəkdir.
