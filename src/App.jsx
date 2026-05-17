@@ -10,6 +10,7 @@ import {
 import HomePage from "./pages/HomePage/HomePage";
 import PersonDetail from "./pages/PersonDetail/PersonDetail";
 import BusinessDetail from "./pages/BusinessDetail/BusinessDetail";
+import InsydeInfoForm from "./pages/InsydeInfoForm/InsydeInfoForm";
 import Loader from "./components/ui/Loader/Loader";
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -121,6 +122,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/insyde-info-form" element={<InsydeInfoForm />} />
         <Route path="/:type/:slug" element={<ProfileRouter scanType="link" />} />
         <Route path="/:type/:slug/qr" element={<ProfileRouter scanType="qr" />} />
         <Route path="/:type/:slug/nfc" element={<ProfileRouter scanType="nfc" />} />
