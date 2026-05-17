@@ -17,7 +17,7 @@ import Biznes_image1 from "../../../assets/images/biznes_image1.png";
 import Biznes_image2 from "../../../assets/images/biznes_image2.png";
 import Biznes_image3 from "../../../assets/images/biznes_image3.png";
 
-const corporateSoonMode = false;
+const corporateSoonMode = true;
 
 const CORPORATE_PRICING = {
   maxUsers: 200,

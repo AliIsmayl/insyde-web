@@ -1,4 +1,5 @@
-import heroImage from "../../../assets/images/header-hero.png";
+import heroImage       from "../../../assets/images/header-hero.png";
+import heroImageMobile from "../../../assets/images/hero-mobile.png";
 import "./Hero.scss";
 
 const WA_URL = `https://wa.me/994519238018?text=${encodeURIComponent(
@@ -9,7 +10,10 @@ function Hero() {
   return (
     <section className="hero">
       <div className="hero__bg">
-        <img src={heroImage} alt="Insyde" />
+        <picture>
+          <source media="(max-width: 768px)" srcSet={heroImageMobile} />
+          <img src={heroImage} alt="Insyde" />
+        </picture>
       </div>
       <div className="hero__overlay" />
 

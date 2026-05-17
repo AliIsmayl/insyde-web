@@ -14,7 +14,7 @@ const features = [
   "Sosial linklər",
   "Əlaqə məlumatları",
   "Analitika paneli",
-  "Şəxsiləşdirmə",
+  "Fərdiləşdirmə",
 ];
 
 const steps = [

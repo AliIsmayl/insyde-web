@@ -103,6 +103,27 @@
   transition: color 0.2s ease;
 
   &:hover { color: #fff; }
+
+  &--disabled {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    opacity: 0.45;
+    cursor: default;
+    pointer-events: none;
+  }
+}
+
+.footer__soon-badge {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.55);
+  background: rgba(255,255,255,0.08);
+  padding: 2px 7px;
+  border-radius: 99px;
+  letter-spacing: 0.03em;
+  transform: rotate(-4deg);
+  display: inline-block;
 }
 
 /* ── Bottom bar ── */

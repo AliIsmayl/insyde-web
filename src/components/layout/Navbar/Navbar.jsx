@@ -179,17 +179,16 @@ function Navbar() {
                 <FiArrowUpRight size={14} className="nm__opt-arrow" />
               </a>
 
-              <a href="http://business.insyde.info" className="nm__opt" target="_blank" rel="noopener noreferrer">
+              <div className="nm__opt nm__opt--disabled">
                 <div className="nm__opt-icon"><FiBriefcase size={20} /></div>
                 <div className="nm__opt-body">
                   <div className="nm__opt-top">
                     <p className="nm__opt-label">Biznes Hesab</p>
-                    <span className="nm__opt-tag">Korporativ</span>
+                    <span className="nm__opt-tag nm__opt-tag--soon">Tezliklə</span>
                   </div>
                   <p className="nm__opt-desc">Şirkət kartı yaradın</p>
                 </div>
-                <FiArrowUpRight size={14} className="nm__opt-arrow" />
-              </a>
+              </div>
             </div>
           </div>
         </div>

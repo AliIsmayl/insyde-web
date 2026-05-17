@@ -9,8 +9,8 @@ const WA_URL = `https://wa.me/994519238018?text=${encodeURIComponent(
 )}`;
 
 const XIDMETLER = [
-  { label: "Fərdi Kart",  href: "http://special.insyde.info"  },
-  { label: "Biznes Təqdimat Kartı", href: "http://business.insyde.info" },
+  { label: "Fərdi Kart", href: "http://special.insyde.info" },
+  { label: "Biznes Kart", soon: true },
 ];
 
 const SOCIALS = [
@@ -57,14 +57,21 @@ function Footer() {
             <ul className="footer__col-links">
               {XIDMETLER.map((l) => (
                 <li key={l.label}>
-                  <a
-                    href={l.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="footer__col-link"
-                  >
-                    {l.label}
-                  </a>
+                  {l.soon ? (
+                    <span className="footer__col-link footer__col-link--disabled">
+                      {l.label}
+                      <span className="footer__soon-badge">Tezliklə</span>
+                    </span>
+                  ) : (
+                    <a
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="footer__col-link"
+                    >
+                      {l.label}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>

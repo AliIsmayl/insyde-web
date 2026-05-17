@@ -241,20 +241,28 @@
 @media (max-width: 960px) {
   .use-cols { grid-template-columns: 1fr 1fr; gap: 28px; }
   .use-col--versions { grid-column: 1 / -1; }
-  .use-versions { flex-direction: row; }
-  .use-ver { flex: 1; }
+  .use-versions { flex-direction: row; flex-wrap: wrap; }
+  .use-ver { flex: 1; min-width: 180px; }
 }
 
 @media (max-width: 640px) {
   .use-section__inner { width: calc(100% - 40px); }
-  .use-cols { grid-template-columns: 1fr; gap: 32px; }
+  .use-cols { grid-template-columns: 1fr; gap: 28px; }
   .use-col--versions { grid-column: 1; }
   .use-versions { flex-direction: column; }
   .use-col__btn { align-self: stretch; text-align: center; justify-content: center; }
+  .use-col__heading { font-size: 18px; }
 }
 
 @media (max-width: 480px) {
   .use-section__inner { width: calc(100% - 28px); }
-  .use-cols { gap: 28px; }
-  .use-ver { padding: 14px 14px; }
+  .use-cols { gap: 24px; }
+  .use-ver { padding: 13px 14px; }
+  .use-ver__name { font-size: 13px; }
+  .use-ver__price { font-size: 14px; }
+}
+
+@media (max-width: 360px) {
+  .use-section__inner { width: calc(100% - 20px); }
+  .use-feature { font-size: 12.5px; }
 }
